@@ -20,6 +20,7 @@ writeTextFile {
     #!${getExe bash}
 
     ${toShellVar "NIX_SCENE_ENV" ../../src/env.nix}
+    ${toShellVar "NIX_SCENE_DEFAULT_CONFIG" ../../src/default-config.nix}
 
     ${fileContents ../../src/nix-scene.bash}
   '';

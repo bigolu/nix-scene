@@ -97,7 +97,8 @@ function main {
 				--file "${NIX_SCENE_ENV:-src/env.nix}" \
 				--arg packages "[ $(printf '"%s" ' "${packages[@]}") ]" \
 				--argstr config "$NIX_SCENE_CONFIG" \
-				--argstr system "$system"
+				--argstr system "$system" \
+				--argstr defaultConfig "$NIX_SCENE_DEFAULT_CONFIG"
 		)"
 
 		if [[ ${NIX_SCENE_MAKE_GC_ROOT:-} == 'true' ]]; then
