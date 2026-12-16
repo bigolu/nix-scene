@@ -28,6 +28,9 @@ in
         types.str
         types.path
       ];
+
+      # This avoids a double copy if the path given is already in the nix store. This is important because the path given may try to reference files relative to it so it can't be copied to a separate store path.
+      apply = toString;
     };
 
     preload = mkOption {
